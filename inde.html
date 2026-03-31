@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRO-ATHLETE | Gestão Esportiva</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-overlay"></div>
+
+    <header class="topbar">
+        <div class="brand">PRO-ATHLETE <span class="version">v4.0</span></div>
+        
+        <nav class="nav-pills">
+            <button class="nav-btn active" data-tab="cadastro">Novo Cadastro</button>
+            <button class="nav-btn" data-tab="lista">Lista de Atletas</button>
+        </nav>
+
+        <button id="logoutBtn" class="logout-btn">Sair ✕</button>
+    </header>
+
+    <main class="container">
+        <section id="sec-cadastro" class="card">
+            <div class="card-body">
+                <h2 class="card-title">Cadastro de Atleta</h2>
+                <form id="cadastroAtleta">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="nome">Nome Completo</label>
+                            <input type="text" id="nome" required placeholder="Ex: Ricardo Almeida">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="modalidade">Grande Categoria</label>
+                            <select id="modalidade" required>
+                                <option value="" disabled selected>Selecione a categoria</option>
+                                <option value="Artes Marciais">Artes Marciais (MMA, Boxe, Jiu-Jitsu)</option>
+                                <option value="Esportes de Quadra">Esportes de Quadra (Basquete, Vôlei, Futsal)</option>
+                                <option value="Esportes de Campo">Esportes de Campo (Futebol, Rugby, Americano)</option>
+                                <option value="Esportes Aquáticos">Esportes Aquáticos (Natação, Surf, Remo)</option>
+                                <option value="Endurance/Força">Endurance & Força (Crossfit, Atletismo, Bodybuilding)</option>
+                                <option value="Esportes de Elite">Esportes de Elite (Tênis, Golfe, Hipismo)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="nivelAtleta">Nível de Atuação</label>
+                            <select id="nivelAtleta">
+                                <option value="Iniciante">Iniciante</option>
+                                <option value="Amador">Amador</option>
+                                <option value="Semi-Profissional">Semi-Profissional</option>
+                                <option value="Profissional">Profissional</option>
+                                <option value="Olímpico / Elite">Olímpico / Elite</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="peso">Peso Corporal (kg)</label>
+                            <input type="number" step="0.1" id="peso" required placeholder="00.0">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="altura">Estatura (m)</label>
+                            <input type="number" step="0.01" id="altura" required placeholder="0.00">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="tiposanguineo">Fator Sanguíneo</label>
+                            <select id="tiposanguineo">
+                                <option value="A+">A+</option><option value="A-">A-</option>
+                                <option value="B+">B+</option><option value="B-">B-</option>
+                                <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                                <option value="O+">O+</option><option value="O-">O-</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">FINALIZAR CADASTRO</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="sec-lista" class="card" hidden>
+            <div class="card-body">
+                <h2 class="card-title">Base de Dados de Atletas</h2>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Atleta</th>
+                                <th>Categoria</th>
+                                <th>Nível</th>
+                                <th>Físico (kg/m)</th>
+                                <th>Sangue</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpoTabela">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

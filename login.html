@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | PRO-ATHLETE</title>
+    <link rel="stylesheet" href="login.css">
+    
+</head>
+<body>
+    <div class="background-overlay"></div>
+
+    <main class="login-container">
+        <div class="glass-card">
+            <div class="header">
+                <h1>PRO-ATHLETE <span>v4.0</span></h1>
+                <p>Acesse o painel de gestão esportiva</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="input-field">
+                    <label>E-mail Corporativo</label>
+                    <input type="email" id="email" required placeholder="exemplo@atleta.com">
+                </div>
+
+                <div class="input-field">
+                    <label>Senha de Acesso</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+
+                <div class="options">
+                    <label><input type="checkbox"> Lembrar acesso</label>
+                    <a href="#">Esqueceu a senha?</a>
+                </div>
+
+                <button type="submit" class="btn-login">ENTRAR NO SISTEMA</button>
+            </form>
+
+            <div class="divider">OU ACESSE COM</div>
+
+            <div class="social-login">
+                <button class="social-btn">Google</button>
+                <button class="social-btn">Microsoft</button>
+            </div>
+
+            <p class="signup">Não tem uma conta? <a href="#">Solicitar acesso</a></p>
+        </div>
+    </main>
+
+    <script>
+        // Lógica simples para redirecionar ao index após login
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Aqui entraria sua validação de login
+            window.location.href = "inde.html"; 
+        });
+    </script>
+</body>
+</html>
